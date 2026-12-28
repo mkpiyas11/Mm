@@ -1,0 +1,33 @@
+PU Railway Python Upload & Run - Local Verification Report
+Verification date: 2026-12-28
+
+Executed locally using Python 3.13 and the included WSGI application.
+
+PASSED:
+- ZIP archive integrity check.
+- GET / returned HTTP 200 and served the upload/login page.
+- GET /health returned HTTP 200 for a health probe.
+- GET /static/app.js returned HTTP 200.
+- Protected API returned HTTP 401 without credentials.
+- Dashboard password authentication succeeded with a test password.
+- A test ZIP containing main.py and helper.py uploaded and extracted successfully.
+- main.py started as a separate Python process.
+- main.py imported helper.py and printed the expected test output.
+- Process status reported RUNNING while the test process was active.
+- Python output endpoint returned the test script's output.
+- A second simultaneous RUN request was rejected.
+- STOP terminated the test process; status then reported not running.
+- ZIP path traversal attempts using ../ and absolute paths were rejected.
+
+NOT VERIFIED:
+- Live deployment on the user's EthioDeploy account/domain.
+- Gunicorn startup: Gunicorn could not be installed in this offline test environment.
+- Host-specific health-check behavior, persistent disk, or long-running uptime.
+- The user's actual Python ZIP and its external dependencies.
+
+Operational notes:
+- Configure DASHBOARD_PASSWORD in the hosting environment.
+- Uploaded Python code runs with the web service account's permissions; this is not a secure sandbox. Only upload code you own and trust.
+- Dependencies inside uploaded ZIP files are not installed automatically. Add trusted packages to the website repository requirements.txt and redeploy.
+- Uploaded files and processes may be lost on redeploy/restart unless the host provides and is configured for persistent storage and a long-running worker.
+- Only one uploaded Python entry script can run at a time. The selected entry script can import other Python modules from its project folder.

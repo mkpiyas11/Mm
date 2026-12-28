@@ -1,0 +1,3 @@
+# For EthioDeploy, set the Start command in Settings → Build to:
+# gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 app:application
+# Set Health Check Path to /health (GET / is also public and returns 200).

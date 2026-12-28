@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PU • Python Launcher</title><link rel="stylesheet" href="/static/style.css"></head>
+<body class="launch-page">
+<main class="launch-main">
+  <div class="brand launch-brand">PU<span>_</span></div>
+  <div class="eyebrow">ETHIODEPLOY • PYTHON SERVICE</div>
+  <section class="launch-card">
+    <div class="launch-icon">⇧</div>
+    <div class="auth-box" id="authBox">
+      <h2>Dashboard login</h2>
+      <p class="muted">Enter the DASHBOARD_PASSWORD configured in your hosting environment.</p>
+      <input id="dashboardPassword" type="password" autocomplete="current-password" placeholder="Dashboard password" aria-label="Dashboard password">
+      <button class="launch-button" id="loginBtn" type="button" onclick="loginDashboard()">UNLOCK UPLOAD</button>
+      <p id="loginMessage" class="muted launch-message">Login is required before uploading or running Python.</p>
+    </div>
+    <div id="appArea" hidden>
+    <h1>Upload your Python ZIP</h1>
+    <p class="muted">Upload your project ZIP here. After upload, press RUN to start its Python entry file on the server.</p>
+    <label class="drop-zone" for="zipfile"><span class="upload-symbol">＋</span><strong>SELECT ZIP FILE</strong><small id="fileName">Choose a .zip file (maximum 20 MB)</small></label>
+    <input class="hidden-file" id="zipfile" type="file" accept=".zip,application/zip">
+    <button class="launch-button" id="uploadBtn" type="button" onclick="uploadPythonZip()">UPLOAD ZIP</button>
+    <p id="uploadMessage" class="muted launch-message">Waiting for ZIP upload…</p>
+    <div id="runArea" class="run-area" hidden>
+      <div class="package-info"><span class="pill">ZIP UPLOADED</span><strong id="packageName">—</strong><small id="scriptCount">—</small></div>
+      <button class="launch-button run-button" id="runBtn" type="button" onclick="runPythonFile()">▶ RUN</button>
+      <div class="run-controls"><span class="pill" id="pythonRunStatus">NOT RUNNING</span><button class="secondary" type="button" onclick="stopPythonFile()">STOP</button></div>
+      <p id="pythonRunInfo" class="muted">Ready to start.</p>
+      <h2>Python output</h2><pre id="pythonLog">Output will appear here after RUN.</pre>
+    </div>
+    <div class="notice">Only upload Python projects you own and trust. Uploaded code runs on the hosting server and this is not a secure sandbox. Dependencies are not installed automatically; add trusted dependencies to the repository requirements.txt before deployment.</div>
+    </div>
+  </section>
+  <section class="monitor-card"><div class="panel-head"><div><h2>Server connection</h2><p class="muted">Live service monitor</p></div><span class="pill" id="connection">CHECKING</span></div><div class="monitor-grid"><div><small>BACKEND</small><strong id="status">Checking…</strong></div><div><small>UPTIME</small><strong id="uptime">—</strong></div><div><small>HEARTBEAT</small><strong id="beat">—</strong></div></div></section>
+  <footer>PU PYTHON LAUNCHER <span>•</span> ETHIODEPLOY READY</footer>
+</main><script src="/static/app.js"></script></body></html>
